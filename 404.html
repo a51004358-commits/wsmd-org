@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找不到頁面 | 尹淑梅醫館</title>
+  <style>
+    body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#f7f3ec;color:#1a1511;display:grid;min-height:100vh;place-items:center;padding:24px;}
+    main{max-width:32rem;text-align:center;}
+    h1{font-family:"Noto Serif TC",serif;}
+    a{color:#7c1010;}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>找不到這個頁面</h1>
+    <p>請返回 <a href="javascript:void(0)" id="home">尹淑梅醫館首頁</a>。</p>
+  </main>
+  <script>
+    (function(){
+      var a=document.getElementById('home');
+      var parts=location.pathname.split('/').filter(Boolean);
+      // project pages preview: /wsmd-org/... ; custom domain: /
+      var root='/';
+      if(parts.length && parts[0]==='wsmd-org'){ root='/wsmd-org/'; }
+      a.href=root;
+    })();
+  </script>
+</body>
+</html>
